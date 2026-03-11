@@ -1,0 +1,39 @@
+<div class="home-wrapper">
+
+  <!-- NOT LOGGED IN -->
+  <div class="welcome-card" *ngIf="!isLoggedIn">
+    <div class="logo">🚀</div>
+    <h1>Client Application</h1>
+    <p>Sign in with your account to continue</p>
+    <button class="login-btn" (click)="login()">
+      Login with Auth Server
+    </button>
+  </div>
+
+  <!-- LOGGED IN -->
+  <div class="dashboard-card" *ngIf="isLoggedIn">
+    <div class="dashboard-header">
+      <div class="logo">✅</div>
+      <h1>Welcome!</h1>
+      <p>You are successfully logged in</p>
+    </div>
+
+    <div class="loading" *ngIf="loading">Loading user info...</div>
+
+    <div class="user-info" *ngIf="userInfo">
+      <h3>User Profile</h3>
+      <div class="info-row" *ngFor="let key of objectKeys(userInfo)">
+        <span class="key">{{ key }}</span>
+        <span class="value">{{ userInfo[key] }}</span>
+      </div>
+    </div>
+
+    <div class="token-section" *ngIf="accessToken">
+      <h3>Access Token</h3>
+      <div class="token-box">{{ accessToken }}</div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+</div>
